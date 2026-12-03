@@ -29,3 +29,16 @@ export const dynamoDbPitrEnabled = (process.env.DYNAMODB_PITR_ENABLED ?? 'true')
 
 // WAF ARN for AppSync (optional, passed from Terraform)
 export const appSyncWafArn = process.env.APPSYNC_WAF_WEB_ACL_ARN;
+
+// Stack tags (optional, passed from Terraform / deployment TAGS): "key1=value1 key2=value2",
+// each pair split on its first '='. Applied to the root stack, so they reach every resource.
+export const stackTags: [string, string][] = (process.env.TAGS ?? '')
+    .split(' ')
+    .filter(Boolean)
+    .map((pair) => {
+        const i = pair.indexOf('=');
+        if (i < 1) {
+            throw new Error(`Invalid TAGS entry "${pair}": expected key=value`);
+        }
+        return [pair.slice(0, i), pair.slice(i + 1)];
+    });

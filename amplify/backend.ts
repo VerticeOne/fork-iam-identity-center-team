@@ -30,7 +30,7 @@ import { createTeamDeleteApproverGroups } from './functions/teamDeleteApproverGr
 import { createTeamDeletePolicies } from './functions/teamDeletePolicies/resource';
 
 // Shared configuration
-import { branchName, settingsTableSsmPath, appUrl, cacheTtl, prewarmIntervalDays, s3VersioningEnabled, dynamoDbPitrEnabled, appSyncWafArn } from './config';
+import { branchName, settingsTableSsmPath, appUrl, cacheTtl, prewarmIntervalDays, s3VersioningEnabled, dynamoDbPitrEnabled, appSyncWafArn, stackTags } from './config';
 
 // Aspects
 import { S3BucketVersioning } from './aspects/s3Versioning';
@@ -193,6 +193,9 @@ if (appSyncWafArn) {
 Tags.of(backend.stack).add('Application', 'TEAM-IDC');
 Tags.of(dataStack).add('Application', 'TEAM-IDC');
 Tags.of(backend.auth.stack).add('Application', 'TEAM-IDC');
+for (const [key, value] of stackTags) {
+    Tags.of(backend.stack).add(key, value);
+}
 
 // Export for testing
 export { pythonFunctions, teamRouter, stepFunctions, snsTopic, eventDataStoreArn, preTokenGeneration };
