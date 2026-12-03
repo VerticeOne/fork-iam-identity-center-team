@@ -193,7 +193,7 @@ if (appSyncWafArn) {
 Tags.of(backend.stack).add('Application', 'TEAM-IDC');
 Tags.of(dataStack).add('Application', 'TEAM-IDC');
 Tags.of(backend.auth.stack).add('Application', 'TEAM-IDC');
-for (const [key, value] of stackTags) {
+for (const [key, value] of Object.entries(stackTags)) {
     Tags.of(backend.stack).add(key, value);
 }
 
