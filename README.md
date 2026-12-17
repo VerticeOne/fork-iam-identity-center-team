@@ -20,6 +20,19 @@ Visit our **[Documentation pages](https://aws-samples.github.io/iam-identity-cen
 - [Feedback form](https://www.pulse.aws/survey/PZDTVK85)
 - Explore the community-supported [Terraform provider designed for awsteam](https://registry.terraform.io/providers/awsteam-contrib/awsteam/latest)
 
+## Local development (VerticeOne fork)
+
+This fork uses pnpm (pinned in `package.json`, run as `corepack pnpm`). Node packages come only
+from the `shared` CodeArtifact repository (`.npmrc`), and pnpm installs only versions published at
+least 7 days ago (`minimumReleaseAge` in `pnpm-workspace.yaml`). Log in, then install:
+
+```bash
+aws codeartifact login --tool npm --domain vertice --domain-owner 956888343153 --region eu-west-1 --repository shared
+corepack pnpm install --frozen-lockfile
+```
+
+The Amplify build (`amplify.yml`) logs in with its service role the same way.
+
 ## Feedback 
 
 We value your input! Please take a moment to provide us with your [feedback](https://www.pulse.aws/survey/PZDTVK85). 

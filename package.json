@@ -32,6 +32,7 @@
     "@aws-amplify/backend": "^1.18.0",
     "@aws-amplify/backend-cli": "^1.8.0",
     "@aws-amplify/backend-data": "^1.6.2",
+    "@aws-amplify/graphql-api-construct": "^1.21.3",
     "@types/aws-lambda": "^8.10.92",
     "@types/node": "*",
     "@vitejs/plugin-react": "^4.3.0",
@@ -56,22 +57,5 @@
   "author": "taiwo awoyinfa",
   "license": "ISC",
   "//cloudscape-migration": "Migrated from @awsui/* to @cloudscape-design/* (2026-05-28)",
-  "//overrides": "TODO: Remove when upstream packages fix these vulnerabilities",
-  "overrides": {
-    "handlebars": "4.7.9",
-    "immutable": "3.8.3",
-    "js-cookie": "3.0.7",
-    "fast-uri": "3.1.5",
-    "lodash": "4.18.1",
-    "@aws-sdk/core": {
-      "fast-xml-parser": "4.5.5"
-    },
-    "@aws-sdk/xml-builder": {
-      "fast-xml-parser": "5.7.2"
-    },
-    "@aws-amplify/storage": {
-      "fast-xml-parser": "5.7.2"
-    },
-    "fast-xml-builder": "1.2.0"
-  }
+  "packageManager": "pnpm@10.24.0+sha512.01ff8ae71b4419903b65c60fb2dc9d34cf8bb6e06d03bde112ef38f7a34d6904c424ba66bea5cdcf12890230bf39f9580473140ed9c946fef328b6e5238a345a"
 }

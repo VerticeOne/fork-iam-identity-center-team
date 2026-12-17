@@ -1,0 +1,35 @@
+# Amplify uses this file in place of the BuildSpec stored on the app (deployment/template.yml
+# carries the same spec for new deployments; keep the two in step).
+#
+# Node packages come only from the `shared` CodeArtifact repository (.npmrc). The Amplify service
+# role logs in (the domain lets every account in the organization read), which writes the token
+# to ~/.npmrc; backend and frontend run in the same build container.
+version: 1
+backend:
+  phases:
+    preBuild:
+      commands:
+        - '# Update deployment parameters with helper script'
+        - node parameters.js
+    build:
+      commands:
+        - '# Install dependencies and deploy with Amplify Gen 2'
+        - aws codeartifact login --tool npm --domain vertice --domain-owner 956888343153 --region eu-west-1 --repository shared
+        - corepack enable
+        - pnpm install --frozen-lockfile
+        - pnpm exec ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - pnpm install --frozen-lockfile
+    build:
+      commands:
+        - pnpm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
