@@ -47,7 +47,7 @@ fi
 # Build frontend
 echo ""
 echo "Building frontend..."
-npm run build
+corepack pnpm run build
 
 # Create ZIP
 echo "Creating deployment archive..."

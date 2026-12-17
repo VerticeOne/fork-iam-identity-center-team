@@ -1,0 +1,30 @@
+# Supply-chain age gate (ASH-1026): only install versions published at least 7 days ago,
+# except our own internal packages.
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - '@verticeone/*'
+  - '@vertice-fe/*'
+  - '@vertice-ui/*'
+  - '@vertice-client/*'
+
+# Install scripts: esbuild checks its native binary; the others are not needed
+# (core-js prints a banner, @parcel/watcher and fsevents ship prebuilt binaries).
+onlyBuiltDependencies:
+  - esbuild
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - core-js
+  - fsevents
+
+# Security pins carried over from npm's "overrides" in package.json.
+# TODO: Remove when upstream packages fix these vulnerabilities.
+overrides:
+  'handlebars': 4.7.9
+  'immutable': 3.8.3
+  'js-cookie': 3.0.7
+  'fast-uri': 3.1.5
+  'lodash': 4.18.1
+  '@aws-sdk/core>fast-xml-parser': 4.5.5
+  '@aws-sdk/xml-builder>fast-xml-parser': 5.7.2
+  '@aws-amplify/storage>fast-xml-parser': 5.7.2
+  'fast-xml-builder': 1.2.0
