@@ -20,6 +20,25 @@ Visit our **[Documentation pages](https://aws-samples.github.io/iam-identity-cen
 - [Feedback form](https://www.pulse.aws/survey/PZDTVK85)
 - Explore the community-supported [Terraform provider designed for awsteam](https://registry.terraform.io/providers/awsteam-contrib/awsteam/latest)
 
+## Local development (VerticeOne fork)
+
+This fork uses pnpm (pinned in `package.json`, run as `corepack pnpm`). Node packages come only
+from the `shared` CodeArtifact repository (`.npmrc`), and pnpm installs only versions published at
+least 7 days ago (`minimumReleaseAge` in `pnpm-workspace.yaml`). `.npmrc` reads the
+token from `CODEARTIFACT_AUTH_TOKEN`; export it, then install:
+
+```bash
+export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
+export COREPACK_NPM_REGISTRY=https://vertice-956888343153.d.codeartifact.eu-west-1.amazonaws.com/npm/shared
+export COREPACK_NPM_TOKEN=$CODEARTIFACT_AUTH_TOKEN
+corepack pnpm install --frozen-lockfile
+```
+
+The two `COREPACK_*` variables make corepack fetch pnpm itself from CodeArtifact too; it ignores `.npmrc`.
+Use Node.js 22.23+ or 24.12+: older corepack (before 0.34.1) fails here with a 401 or 404, and Node 25 and later don't include corepack.
+
+The Amplify build (`amplify.yml`) gets its token with its service role the same way.
+
 ## Feedback 
 
 We value your input! Please take a moment to provide us with your [feedback](https://www.pulse.aws/survey/PZDTVK85). 
