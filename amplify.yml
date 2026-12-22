@@ -2,8 +2,8 @@
 # carries the same spec for new deployments; keep the two in step).
 #
 # Node packages come only from the `shared` CodeArtifact repository (.npmrc). The Amplify service
-# role logs in (the domain lets every account in the organization read), which writes the token
-# to ~/.npmrc; backend and frontend run in the same build container.
+# role can get a token (the domain lets every account in the organization read), and .npmrc reads
+# it from CODEARTIFACT_AUTH_TOKEN. Each phase that installs exports its own.
 version: 1
 backend:
   phases:
@@ -14,7 +14,7 @@ backend:
     build:
       commands:
         - '# Install dependencies and deploy with Amplify Gen 2'
-        - aws codeartifact login --tool npm --domain vertice --domain-owner 956888343153 --region eu-west-1 --repository shared
+        - export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
         - corepack enable
         - pnpm install --frozen-lockfile
         - pnpm exec ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
@@ -22,6 +22,7 @@ frontend:
   phases:
     preBuild:
       commands:
+        - export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
         - pnpm install --frozen-lockfile
     build:
       commands:

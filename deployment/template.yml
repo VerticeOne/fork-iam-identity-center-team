@@ -123,7 +123,7 @@ Resources:
             build:
               commands:
                 - '# Install dependencies and deploy with Amplify Gen 2'
-                - aws codeartifact login --tool npm --domain vertice --domain-owner 956888343153 --region eu-west-1 --repository shared
+                - export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
                 - corepack enable
                 - pnpm install --frozen-lockfile
                 - pnpm exec ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
@@ -131,6 +131,7 @@ Resources:
           phases:
             preBuild:
               commands:
+                - export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
                 - pnpm install --frozen-lockfile
             build:
               commands:

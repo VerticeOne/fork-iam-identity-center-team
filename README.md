@@ -24,14 +24,15 @@ Visit our **[Documentation pages](https://aws-samples.github.io/iam-identity-cen
 
 This fork uses pnpm (pinned in `package.json`, run as `corepack pnpm`). Node packages come only
 from the `shared` CodeArtifact repository (`.npmrc`), and pnpm installs only versions published at
-least 7 days ago (`minimumReleaseAge` in `pnpm-workspace.yaml`). Log in, then install:
+least 7 days ago (`minimumReleaseAge` in `pnpm-workspace.yaml`). `.npmrc` reads the
+token from `CODEARTIFACT_AUTH_TOKEN`; export it, then install:
 
 ```bash
-aws codeartifact login --tool npm --domain vertice --domain-owner 956888343153 --region eu-west-1 --repository shared
+export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
 corepack pnpm install --frozen-lockfile
 ```
 
-The Amplify build (`amplify.yml`) logs in with its service role the same way.
+The Amplify build (`amplify.yml`) gets its token with its service role the same way.
 
 ## Feedback 
 
