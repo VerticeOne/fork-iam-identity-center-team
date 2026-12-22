@@ -4,6 +4,9 @@
 # Node packages come only from the `shared` CodeArtifact repository (.npmrc). The Amplify service
 # role can get a token (the domain lets every account in the organization read), and .npmrc reads
 # it from CODEARTIFACT_AUTH_TOKEN. Each phase that installs exports its own.
+# Corepack ignores .npmrc, so the COREPACK_* variables make it fetch pnpm from there too.
+# The app's Node 22.17 ships corepack 0.33.0, which doesn't send the token when it downloads pnpm
+# (fixed in 0.34.1), so the build installs a newer one first.
 version: 1
 backend:
   phases:
@@ -15,6 +18,9 @@ backend:
       commands:
         - '# Install dependencies and deploy with Amplify Gen 2'
         - export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
+        - export COREPACK_NPM_REGISTRY=https://vertice-956888343153.d.codeartifact.eu-west-1.amazonaws.com/npm/shared
+        - export COREPACK_NPM_TOKEN=$CODEARTIFACT_AUTH_TOKEN
+        - npm install --global corepack@0.34.5 --registry=https://vertice-956888343153.d.codeartifact.eu-west-1.amazonaws.com/npm/shared/ --//vertice-956888343153.d.codeartifact.eu-west-1.amazonaws.com/npm/shared/:_authToken=$CODEARTIFACT_AUTH_TOKEN
         - corepack enable
         - pnpm install --frozen-lockfile
         - pnpm exec ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
@@ -23,6 +29,8 @@ frontend:
     preBuild:
       commands:
         - export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain vertice --domain-owner 956888343153 --region eu-west-1 --query authorizationToken --output text)
+        - export COREPACK_NPM_REGISTRY=https://vertice-956888343153.d.codeartifact.eu-west-1.amazonaws.com/npm/shared
+        - export COREPACK_NPM_TOKEN=$CODEARTIFACT_AUTH_TOKEN
         - pnpm install --frozen-lockfile
     build:
       commands:
